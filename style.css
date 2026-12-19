@@ -1,0 +1,53 @@
+/* Wayrate site — Waymark palette (same tokens as the app's DesignSystem.swift). */
+:root {
+  --ground: #FFFFFF; --surface: #F2F3EF; --rule: #D5D9D4;
+  --ink: #0B0F0D; --ink2: #3A4440; --ink3: #545E59;
+  --go: #00573F; --stop: #B0101C; --info: #0B4C9E; --caution: #FFB81C; --on-caution: #0B0F0D;
+  --tint: #00677A;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0A0D0B; --surface: #171C19; --rule: #2C3430;
+    --ink: #F3F5F1; --ink2: #B9C2BD; --ink3: #93A09A;
+    --go: #00734F; --stop: #C8202D; --info: #1F5FC0; --caution: #FFC13D; --on-caution: #0A0D0B;
+    --tint: #4FD0DF;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 1.0625rem/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--ground); padding: .5rem 1rem; outline: 3px solid var(--tint); }
+header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none;
+  font: 800 1.5rem/1.2 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; }
+.brand-mark { width: 2.25rem; height: 2.25rem; border-radius: .6rem; background: var(--info); color: #fff;
+  display: inline-grid; place-items: center; font-size: 1.1rem; }
+nav { margin-top: .75rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+nav a { color: var(--tint); font-weight: 600; text-decoration: none; padding: .35rem 0; border-bottom: 2.5px solid transparent; }
+nav a[aria-current="page"] { border-bottom-color: var(--tint); color: var(--ink); }
+nav a:hover, nav a:focus-visible { border-bottom-color: var(--tint); }
+h1 { font: 800 2rem/1.15 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; margin: 2rem 0 .5rem; letter-spacing: -.01em; }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.25rem 0 .5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+p, li { color: var(--ink2); }
+strong { color: var(--ink); }
+a { color: var(--tint); text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; border-radius: 4px; }
+.lead { font-size: 1.15rem; color: var(--ink2); }
+.meta { color: var(--ink3); font-size: .95rem; }
+/* Waymark sign panel: keyline inset on a solid fill */
+.sign { margin: 1.5rem 0; padding: 1.25rem 1.4rem; border-radius: 1.5rem; color: #fff; position: relative; }
+.sign::after { content: ""; position: absolute; inset: 6px; border: 2.5px solid rgba(255,255,255,.9); border-radius: 1.1rem; pointer-events: none; }
+.sign.go { background: var(--go); } .sign.info { background: var(--info); }
+.sign p, .sign li, .sign strong { color: #fff; }
+.sign .title { font: 800 1.45rem/1.2 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; margin: 0 0 .35rem; }
+.sign ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+.todo { background: var(--caution); color: var(--on-caution); padding: .1rem .4rem; border-radius: .3rem; font-weight: 700; }
+details { border: 1px solid var(--rule); border-radius: 1rem; padding: .25rem 1rem; margin: .75rem 0; background: var(--surface); }
+summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: .65rem 0; min-height: 44px; }
+footer { margin-top: 3rem; padding-bottom: 2.5rem; border-top: 1px solid var(--rule); color: var(--ink3); font-size: .95rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
